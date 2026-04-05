@@ -14,7 +14,7 @@
 
 module purge
 
-singularity exec --nv --overlay /scratch/qz2086/sing-genrec/overlay-25GB-500K.ext3:ro \
+singularity exec --nv --overlay /scratch/yw8866/genrec_env/overlay-15GB-500K.ext3:ro \
 	    /share/apps/images/cuda12.1.1-cudnn8.9.0-devel-ubuntu22.04.2.sif\
 	    /bin/bash -c "
 
@@ -22,9 +22,9 @@ source /ext3/env.sh
 
 conda activate py310
 
-export HF_HOME=/scratch/qz2086/hf_cache
-export WANDB_API_KEY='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'
-export WANDB_PROJECT=delta_learning
+export HF_HOME=/scratch/yw8866/hf_cache
+export WANDB_API_KEY=''
+export WANDB_PROJECT=''
 export WANDB_INSECURE_DISABLE_SSL=true
 
 python run.py --config=./config/SID/ijcai/main.yaml --dataset=ijcai
